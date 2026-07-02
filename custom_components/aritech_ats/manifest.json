@@ -1,0 +1,12 @@
+{
+  "domain": "aritech_ats",
+  "name": "AriTech ATS2102",
+  "codeowners": [],
+  "config_flow": true,
+  "documentation": "https://github.com/fsutter/homeassistant-aritech-ats2102",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "loggers": ["custom_components.aritech_ats"],
+  "requirements": [],
+  "version": "0.1.0"
+}

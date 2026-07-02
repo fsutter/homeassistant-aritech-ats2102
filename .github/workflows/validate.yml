@@ -1,0 +1,38 @@
+name: Validate integration
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Validate JSON files
+        run: |
+          python -m json.tool hacs.json > /dev/null
+          python -m json.tool custom_components/aritech_ats/manifest.json > /dev/null
+          python -m json.tool custom_components/aritech_ats/strings.json > /dev/null
+
+      - name: Validate required integration files
+        run: |
+          test -f custom_components/aritech_ats/__init__.py
+          test -f custom_components/aritech_ats/alarm_control_panel.py
+          test -f custom_components/aritech_ats/config_flow.py
+          test -f custom_components/aritech_ats/manifest.json
+          test -f custom_components/aritech_ats/services.yaml
+
+      - name: Compile Python files
+        run: |
+          python -m compileall custom_components/aritech_ats

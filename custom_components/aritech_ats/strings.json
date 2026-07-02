@@ -1,0 +1,39 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "AriTech ATS2102",
+        "description": "Connect Home Assistant to your ATS1809 network module.",
+        "data": {
+          "name": "Name",
+          "host": "Host",
+          "port": "Port",
+          "timeout": "Timeout"
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Panel commands",
+        "description": "Configure the commands and optional regex patterns used by your ATS panel.",
+        "data": {
+          "status_command": "Status command",
+          "arm_away_command": "Arm away command",
+          "arm_home_command": "Arm home command",
+          "arm_night_command": "Arm night command",
+          "disarm_command": "Disarm command",
+          "disarm_code": "Default disarm code",
+          "terminator": "Text command terminator",
+          "poll_interval": "Status poll interval (seconds)",
+          "disarmed_regex": "Disarmed regex",
+          "armed_away_regex": "Armed away regex",
+          "armed_home_regex": "Armed home regex",
+          "armed_night_regex": "Armed night regex",
+          "triggered_regex": "Triggered regex"
+        }
+      }
+    }
+  }
+}

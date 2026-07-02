@@ -1,0 +1,13 @@
+send_raw_command:
+  name: Send raw command
+  description: Send a raw TCP command to the ATS1809 interface.
+  fields:
+    command:
+      required: true
+      selector:
+        text:
+    receive:
+      required: false
+      default: false
+      selector:
+        boolean:
